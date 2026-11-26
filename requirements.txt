@@ -3,7 +3,7 @@ pandas==2.3.3
 numpy==2.4.6
 dvc[s3]
 dvc-s3
-mlflow==3.16.0
+mlflow==3.17.0
 dagshub==0.7.2
 matplotlib==3.11.1
 seaborn==0.13.2
