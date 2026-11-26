@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: mlops-api
-        image: mangeelv/mlops-api:latest
+        image: gcr.io/mlops-icai-515916/mlops-api:latest
         ports:
         - containerPort: 5000
