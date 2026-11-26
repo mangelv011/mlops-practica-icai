@@ -156,6 +156,8 @@ jobs:
           # Despliegue de la Web
           kubectl apply -f web-deployment.yaml
           kubectl apply -f web-service.yaml
+          # P9: Managed Prometheus scrapea /metrics de los pods con label app=mlops-api
+          kubectl apply -f pod-monitoring.yaml
           # Con la etiqueta :latest el manifiesto no cambia, así que apply no reinicia
           # los pods. Se fuerza el reinicio para que descarguen la imagen nueva.
           kubectl rollout restart deployment/mlops-api-deployment deployment/mlops-web-deployment

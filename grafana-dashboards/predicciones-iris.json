@@ -1,0 +1,28 @@
+{
+  "dashboard": {
+    "uid": "predicciones-iris",
+    "title": "Predicciones IRIS",
+    "time": { "from": "now-15m", "to": "now" },
+    "refresh": "5s",
+    "panels": [
+      {
+        "id": 1,
+        "type": "timeseries",
+        "title": "iris_prediction_count_total - mlops-api:5000",
+        "gridPos": { "h": 11, "w": 24, "x": 0, "y": 0 },
+        "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+            "expr": "iris_prediction_count_total{instance=\"mlops-api:5000\"}",
+            "legendFormat": "{{species}}"
+          }
+        ],
+        "fieldConfig": { "defaults": { "min": 0 }, "overrides": [] }
+      }
+    ],
+    "schemaVersion": 41
+  },
+  "overwrite": true
+}

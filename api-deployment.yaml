@@ -18,4 +18,5 @@ spec:
       - name: mlops-api
         image: gcr.io/mlops-icai-515916/mlops-api:latest
         ports:
-        - containerPort: 5000
+        - name: metrics          # P9: el PodMonitoring referencia el puerto por este nombre
+          containerPort: 5000

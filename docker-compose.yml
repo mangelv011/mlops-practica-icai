@@ -1,6 +1,8 @@
 services:
   mlops-api:
-    image: mangeelv/mlops-api
+    # P9: imagen local con /metrics (la de Docker Hub de la P4 no tiene métricas)
+    build: .
+    image: mlops-api:latest
     container_name: mlops-api
     ports:
       - "5000:5000"

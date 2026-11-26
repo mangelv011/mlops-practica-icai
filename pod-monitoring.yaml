@@ -1,0 +1,15 @@
+# P9: recurso de Google Managed Prometheus (CRD instalado por GKE).
+# Le dice a GMP qué pods scrapear, en qué puerto y con qué frecuencia.
+apiVersion: monitoring.googleapis.com/v1
+kind: PodMonitoring
+metadata:
+  name: mlops-api-pod-monitor
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: mlops-api        # debe coincidir con las labels del pod del Deployment de la API
+  endpoints:
+    - port: metrics         # nombre del containerPort en api-deployment.yaml
+      path: /metrics
+      interval: 30s
